@@ -3,7 +3,7 @@ This is the material that I have developed while preparing for the Society of Ac
 
 ## Start here
 
-1. Open [Practice Paper 02](Full_length_question_papers/Exam_FM_Practice_Paper_02.html). It has **30 multiple-choice questions** and a **2-hour 30-minute timer**.
+1. Open [Practice Paper 02](Full_length_question_papers/Exam_FM_Practice_Paper_01.html). It has **30 multiple-choice questions** and a **2-hour 30-minute timer**.
 2. On the GitHub file page, click **Download raw file** in the upper-right corner of the file viewer.
 3. Open the downloaded `.html` file in your web browser and select **Start Exam**. The timer begins when you click that button.
 4. Submit the exam to see your score, which questions you got right or missed, and the correct answer choices.
@@ -16,7 +16,7 @@ The repository currently contains **15 practice papers, numbered 02–16**. Each
 
 | Timer | Practice papers |
 | --- | --- |
-| 2 hr 30 min | [02](Full_length_question_papers/Exam_FM_Practice_Paper_02.html) · [03](Full_length_question_papers/Exam_FM_Practice_Paper_03.html) · [06](Full_length_question_papers/Exam_FM_Practice_Paper_06.html) · [12](Full_length_question_papers/Exam_FM_Practice_Paper_12.html) · [13](Full_length_question_papers/Exam_FM_Practice_Paper_13.html) · [14](Full_length_question_papers/Exam_FM_Practice_Paper_14.html) · [15](Full_length_question_papers/Exam_FM_Practice_Paper_15.html) · [16](Full_length_question_papers/Exam_FM_Practice_Paper_16.html) |
+| 2 hr 30 min | [01](Full_length_question_papers/Exam_FM_Practice_Paper_01.html) · [02](Full_length_question_papers/Exam_FM_Practice_Paper_02.html) · [03](Full_length_question_papers/Exam_FM_Practice_Paper_03.html) · [06](Full_length_question_papers/Exam_FM_Practice_Paper_06.html) · [12](Full_length_question_papers/Exam_FM_Practice_Paper_12.html) · [13](Full_length_question_papers/Exam_FM_Practice_Paper_13.html) · [14](Full_length_question_papers/Exam_FM_Practice_Paper_14.html) · [15](Full_length_question_papers/Exam_FM_Practice_Paper_15.html) · [16](Full_length_question_papers/Exam_FM_Practice_Paper_16.html) |
 | 2 hr 31 min | [08](Full_length_question_papers/Exam_FM_Practice_Paper_08.html) · [09](Full_length_question_papers/Exam_FM_Practice_Paper_09.html) · [10](Full_length_question_papers/Exam_FM_Practice_Paper_10.html) · [11](Full_length_question_papers/Exam_FM_Practice_Paper_11.html) |
 | 2 hr 32 min | [07](Full_length_question_papers/Exam_FM_Practice_Paper_07.html) |
 | 2 hr 35 min | [04](Full_length_question_papers/Exam_FM_Practice_Paper_04.html) · [05](Full_length_question_papers/Exam_FM_Practice_Paper_05.html) |

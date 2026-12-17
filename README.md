@@ -47,4 +47,4 @@ I created this independent study project during my own Exam FM preparation. My o
 
 ### SOA_Exam_FM_Material
 
-This is a practice set material that I have developed while preparing for the exam. I have taken the SOA exam FM sample bank and divided it, following the syllabus pattern, into a set of 16 full length question papers. The folder titled "Full length question papers" consists of HTML files of the 16 question papers. You can download it and run it on your laptop. The distribution is not the best since this was generated using Anthropic's Claude, but if you want to practice for full length question papers and do not want to pay for it then these are good.
+I have taken the SOA exam FM sample bank and divided it, following the syllabus pattern, into a set of 16 full length question papers. The folder titled "Full length question papers" consists of HTML files of the 16 question papers. You can download it and run it on your laptop. The distribution is not the best since this was generated using Anthropic's Claude, but if you want to practice for full length question papers and do not want to pay for it then these are good.

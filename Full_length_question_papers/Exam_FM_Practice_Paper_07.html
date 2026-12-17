@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOA Exam FM – Practice Paper 7 - Simulator</title>
+<style>
+:root {
+  --navy:#05003f; --navy2:#0b0a56; --sky:#d7e9f7; --sky2:#c7def0;
+  --ink:#172033; --muted:#667085; --card:#ffffff; --line:#b8c7d4;
+  --gold:#f3cc22; --green:#1f8f5f; --red:#b42318; --shadow:0 10px 28px rgba(12,28,46,.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#eef4f8}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{
+  position:sticky;top:0;z-index:20;height:76px;background:var(--sky2);
+  border-top:4px solid var(--gold);border-bottom:1px solid #91aec5;
+  display:flex;align-items:center;justify-content:space-between;padding:0 24px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--navy);font-size:18px}
+.status-toggle{
+  border:1px solid #274c77;background:#fff;color:var(--navy);border-radius:8px;padding:10px 14px;
+  font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.06)
+}
+.timer-wrap{display:flex;align-items:center;gap:12px}
+.timer-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#43566a;font-weight:700}
+.timer{
+  font-variant-numeric:tabular-nums;letter-spacing:.08em;background:#fff;color:#080440;
+  border-radius:12px;border:1px solid #b5c1cf;padding:10px 16px;font-size:23px;font-weight:800;
+  box-shadow:0 4px 10px rgba(0,0,0,.09)
+}
+.shell{min-height:calc(100vh - 76px);background:var(--sky);padding:24px}
+.exam-card{
+  max-width:1160px;margin:0 auto;background:rgba(255,255,255,.2);min-height:calc(100vh - 124px);
+  padding:26px 30px 30px;border-radius:4px
+}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:#31485f}
+.qnum{font-weight:800;font-size:19px}
+.progress{font-size:14px;font-weight:700}
+.question{font-size:20px;line-height:1.46;max-width:980px;margin:0 auto 30px}
+.math-block{margin:16px 0 18px;text-align:left;font-family:"Times New Roman",serif;font-size:22px}
+.piece{display:inline-grid;grid-template-columns:auto 24px auto;align-items:center;column-gap:7px}
+.brace{font-size:54px;line-height:.8;transform:scaleY(1.35);transform-origin:center}
+.cases{display:grid;gap:8px}
+.roman-list{margin:14px 0 18px 26px;line-height:1.7}
+.data-table{border-collapse:collapse;margin:18px auto 22px;font-size:16px;background:#fff}
+.data-table th,.data-table td{border:1px solid #586c7b;padding:8px 12px;text-align:center}
+.data-table th:first-child,.data-table td:first-child{text-align:left}
+.wide-table{max-width:760px;width:100%}
+.options{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 34px}
+.options.long{grid-template-columns:1fr}
+.option{
+  display:flex;align-items:flex-start;gap:14px;background:#fff;border:2px solid transparent;
+  padding:17px 18px;border-radius:3px;min-height:60px;box-shadow:0 1px 2px rgba(0,0,0,.03);
+  transition:.15s ease;line-height:1.35
+}
+.option:hover{border-color:#779dbb}
+.option.selected{border-color:#244f80;background:#f8fbff;box-shadow:0 0 0 2px rgba(36,79,128,.1)}
+.option input{appearance:none;width:22px;height:22px;border:3px solid #323a45;border-radius:50%;margin:0;flex:0 0 22px;position:relative}
+.option input:checked::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--navy);top:3px;left:3px}
+.letter{font-weight:700;min-width:26px}
+.navbar{
+  max-width:980px;margin:34px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px
+}
+.navbtn,.submitbtn{
+  border:0;border-radius:3px;padding:15px 24px;font-weight:800;min-width:180px
+}
+.navbtn{background:var(--navy);color:#fff}
+.navbtn.secondary{background:#fff;color:var(--navy);border:1px solid #778da4}
+.navbtn:disabled{opacity:.4;cursor:not-allowed}
+.submitbtn{background:#7a1020;color:#fff}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:39;display:none}
+.drawer-backdrop.open{display:block}
+.drawer{
+  position:fixed;left:0;top:0;bottom:0;width:360px;max-width:88vw;background:var(--navy);
+  color:#fff;z-index:40;transform:translateX(-101%);transition:transform .22s ease;
+  box-shadow:8px 0 24px rgba(0,0,0,.25);padding:22px 20px;overflow:auto
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:14px;margin-bottom:18px}
+.drawer-head h2{font-size:20px;margin:0}
+.close-drawer{border:0;background:transparent;color:#fff;font-size:28px;line-height:1}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.status-item{
+  display:flex;align-items:center;gap:9px;background:transparent;color:#fff;border:1px solid transparent;
+  border-radius:6px;padding:9px 8px;text-align:left
+}
+.status-item:hover{background:rgba(255,255,255,.08)}
+.status-item.current{background:rgba(243,204,34,.16);border-color:var(--gold)}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #d9e0e7;display:inline-block}
+.status-item.answered .dot{background:#5bd19b;border-color:#5bd19b}
+.legend{margin-top:20px;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;display:grid;gap:8px;font-size:13px;color:#d8dceb}
+.legend-row{display:flex;align-items:center;gap:8px}
+.legend-current{width:18px;height:18px;border:2px solid var(--gold);border-radius:4px}
+.start-screen,.result-screen{
+  max-width:820px;margin:55px auto;background:#fff;padding:38px 42px;border-radius:8px;box-shadow:var(--shadow)
+}
+.start-screen h1,.result-screen h1{color:var(--navy);margin:0 0 14px}
+.start-screen p,.start-screen li{line-height:1.55;color:#384860}
+.start-screen ul{padding-left:22px}
+.start-btn{display:block;margin:30px auto 0;background:var(--navy);color:#fff;border:0;border-radius:4px;padding:16px 34px;font-size:18px;font-weight:800}
+.result-score{font-size:54px;font-weight:900;color:var(--navy);margin:18px 0 6px}
+.result-note{color:#526579;line-height:1.5}
+.restart{margin-top:24px;background:var(--navy);color:#fff;border:0;border-radius:4px;padding:13px 20px;font-weight:800}
+.exam-view{display:none}
+.exam-view.active{display:block}
+.footer-note{max-width:980px;margin:22px auto 0;color:#4c6277;font-size:12px;text-align:center}
+sup,sub{line-height:0}
+@media (max-width:760px){
+  .topbar{height:auto;min-height:72px;padding:12px 14px;gap:10px}
+  .brand span{display:none} .status-toggle{padding:9px 11px}
+  .timer-label{display:none} .timer{font-size:18px;padding:9px 10px}
+  .shell{padding:12px} .exam-card{padding:18px 12px;min-height:calc(100vh - 100px)}
+  .question{font-size:17px} .options{grid-template-columns:1fr;gap:10px}
+  .navbar{flex-wrap:wrap} .navbtn,.submitbtn{min-width:0;flex:1;padding:13px 12px}
+  .start-screen,.result-screen{margin:20px auto;padding:26px 20px}
+  .math-block{font-size:18px;overflow-x:auto}
+  .data-table{font-size:13px}
+}
+
+/* Mathematical expressions, all rendered offline without external libraries. */
+.question p { margin: 0 0 18px; }
+.question p:last-child { margin-bottom: 0; }
+.fraction { display:inline-flex; flex-direction:column; text-align:center; vertical-align:middle; align-items:stretch; font-family:"Times New Roman",serif; font-size:1.1em; line-height:1.05; margin:0 .12em; }
+.frac-num { display:block; padding:0 .16em .14em; border-bottom:1.3px solid currentColor; }
+.frac-den { display:block; padding:.14em .16em 0; }
+.inline-frac { font-size:1em; }
+.overline { text-decoration:overline; text-decoration-thickness:1px; }
+.formula-list { display:flex; flex-direction:column; gap:22px; margin:22px 0 26px; font-family:"Times New Roman",serif; font-size:23px; overflow-x:auto; }
+.formula-item { display:flex; align-items:center; gap:24px; min-width:max-content; }
+.formula-num { min-width:42px; align-self:center; }
+.formula-expression { white-space:nowrap; }
+.math-sum { display:inline-grid; grid-template-rows:auto auto auto; justify-items:center; align-items:center; line-height:1; vertical-align:middle; text-align:center; margin:0 .2em; }
+.sum-glyph { font-size:1.5em; line-height:1.15; }
+.sum-top,.sum-bottom { font-size:.55em; }
+.result-screen { max-width:1000px; }
+.result-section { margin-top:25px; }
+.result-section h2 { font-size:19px; margin:0 0 12px; color:var(--navy); }
+.review-list { display:grid; gap:8px; }
+.review-entry { display:grid; grid-template-columns: 125px 1fr; gap:12px; padding:11px 14px; border:1px solid #d1dbe4; border-radius:5px; background:#f8fafc; font-size:15px; line-height:1.4; }
+.review-entry.correct { border-left:4px solid var(--green); }
+.review-entry.incorrect { border-left:4px solid var(--red); }
+.review-entry strong { color:var(--navy); }
+.result-small-note { margin-top:14px; font-size:13px; color:var(--muted); }
+@media (max-width:760px) { .formula-list { font-size:18px; } .formula-item { gap:12px; } .review-entry { grid-template-columns: 100px 1fr; font-size:14px; } }
+
+.option { min-width:0; }
+.option > span:last-child { min-width:0; overflow-x:auto; }
+.option .fraction { white-space:nowrap; }
+.option .math-sum { font-family:"Times New Roman",serif; }
+.option:has(.math-sum) > span:last-child { white-space:nowrap; }
+.option:has(.math-sum) { align-items:center; font-size:19px; }
+.question ul { margin:10px 0 20px; padding-left:30px; }
+.question li { margin-bottom:6px; }
+.question .data-table { max-width:100%; }
+@media(max-width:760px){ .option:has(.math-sum) { font-size:16px; } .question .data-table{display:block;overflow-x:auto;} }
+.source-formula { height:auto; width:100%; max-width:680px; display:block; object-fit:contain; object-position:left center; }
+.option:has(.source-formula) { padding:8px 12px; align-items:center; }
+.option:has(.source-formula) > span:last-child { flex:1; overflow-x:auto; }
+.option math { font-family: "Times New Roman", serif; font-size:1.2em; }
+@media (max-width:760px){ .source-formula { min-width:500px; } .option:has(.source-formula) { padding:8px 6px; } .options:has(.source-formula)::before {content:"Swipe sideways within an answer choice to see the complete equation."; font-size:13px; color:#4c6277; padding:2px 0 4px; } }
+
+/* FM07: native actuarial notation and readable formulas. */
+.overline { text-decoration:overline; text-decoration-thickness:1px; }
+.math-choice { display:inline-flex;align-items:center;white-space:nowrap;font-family:"Times New Roman",serif;font-size:1.12em;line-height:1.1; }
+.math-paren { font-size:1.7em;font-weight:300;line-height:1; }
+.power { align-self:flex-start; font-size:.72em; margin-top:0.13em; line-height:1.1; }
+.option:has(.math-choice){align-items:center;}
+.option:has(.math-choice) > span:last-child { padding:2px 2px; }
+
+/* Question 28: full-length equation answers in their own rows. */
+.option math { font-size:1.4em; line-height:1.35; white-space:nowrap; }
+.options.long .option { align-items:center; }
+.options.long .option > span:last-child { overflow-x:auto; padding:7px 3px; }
+.roman-list > div { padding:2px 0; }
+@media (max-width:760px) { .option math { font-size:1.2em; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <button id="statusToggle" class="status-toggle" type="button" aria-controls="statusDrawer" aria-expanded="false">☰ Question Status</button>
+    <span>SOA Exam FM – Practice Paper 7</span>
+  </div>
+  <div class="timer-wrap">
+    <span class="timer-label">Time Remaining</span>
+    <div id="timer" class="timer" aria-live="polite">02:32:00</div>
+  </div>
+</header>
+
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+<aside id="statusDrawer" class="drawer" aria-hidden="true">
+  <div class="drawer-head"><h2>Question Status</h2><button id="closeDrawer" class="close-drawer" type="button" aria-label="Close">×</button></div>
+  <div id="statusGrid" class="status-grid"></div>
+  <div class="legend">
+    <div class="legend-row"><span class="dot"></span> Unanswered</div>
+    <div class="legend-row"><span class="dot" style="background:#5bd19b;border-color:#5bd19b"></span> Answered</div>
+    <div class="legend-row"><span class="legend-current"></span> Current question</div>
+  </div>
+</aside>
+
+<main class="shell">
+  <section id="startScreen" class="start-screen">
+    <h1>SOA Exam FM – Practice Paper 7</h1>
+    <p><strong>30 multiple-choice questions | Suggested time: 2 hours 32 minutes</strong></p>
+    <p>Select the best answer for each question. All questions have five answer choices, only one of which is correct.</p>
+    <ul>
+      <li>The timer begins only when you select <strong>Start Exam</strong>.</li>
+      <li>Your selected answers are preserved while you navigate.</li>
+      <li>Use <strong>Question Status</strong> to jump directly to any question.</li>
+      <li>No solutions, hints, correctness indicators, or answer key are shown during the exam.</li>
+    </ul>
+    <button id="startBtn" class="start-btn" type="button">Start Exam</button>
+  </section>
+
+  <section id="examView" class="exam-view">
+    <div class="exam-card">
+      <div class="qmeta"><div id="qnum" class="qnum">Question 1</div><div id="progress" class="progress">1 of 30</div></div>
+      <div id="question" class="question"></div>
+      <div id="options" class="options"></div>
+      <div class="navbar">
+        <button id="prevBtn" class="navbtn secondary" type="button">Previous Question</button>
+        <button id="submitBtn" class="submitbtn" type="button">End / Submit Exam</button>
+        <button id="nextBtn" class="navbtn" type="button">Next Question</button>
+      </div>
+      <div class="footer-note">Selecting an answer does not advance the exam. Use the navigation buttons when ready.</div>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="result-screen" style="display:none">
+    <h1>Exam Submitted</h1>
+    <p>Your percentage of questions answered correctly is:</p>
+    <div id="resultScore" class="result-score">0.0%</div>
+    <p id="resultMeta" class="result-note"></p>
+    <p class="result-small-note">Your answers and the correct choices are shown below for review. Solutions are not included.</p>
+    <section class="result-section" aria-labelledby="correctHeading">
+      <h2 id="correctHeading">Correct questions (<span id="correctCount">0</span>)</h2>
+      <div id="correctList" class="review-list"></div>
+    </section>
+    <section class="result-section" aria-labelledby="incorrectHeading">
+      <h2 id="incorrectHeading">Incorrect questions (<span id="incorrectCount">0</span>)</h2>
+      <div id="incorrectList" class="review-list"></div>
+    </section>
+    <section class="result-section" aria-labelledby="unansweredHeading">
+      <h2 id="unansweredHeading">Unanswered questions (<span id="unansweredCount">0</span>)</h2>
+      <div id="unansweredList" class="review-list"></div>
+    </section>
+    <button id="restartBtn" class="restart" type="button">Restart Exam</button>
+  </section>
+</main>
+
+<script>
+const questions = [{"q":"<p>Kelly sets up a savings account and makes a deposit at the beginning of each month starting today. The following information is known about the account:</p><div class=\"roman-list\"><div>i) &nbsp; Within each year, the amounts of monthly deposits are all equal.</div><div>ii) &nbsp; For any given year, the monthly deposits are 10% greater than the monthly deposits of the previous year.</div><div>iii) &nbsp; The savings account earns an annual nominal interest rate of 2.4% compounded monthly.</div><div>iv) &nbsp; The accumulated amount of the savings account at the end of year 10 is 21,234.05.</div><div>v) &nbsp; The amount of the monthly deposit in year 5 is <i>K</i>.</div></div><p>Calculate <i>K</i>.</p>","o":["133.02","144.68","146.41","146.70","147.12"]},{"q":"<p>Prosperity Insurance sells a two-year annuity with equal payments at the end of each year. The price of this annuity is 9297. Prosperity Insurance creates a portfolio made up of a one-year zero-coupon bond and a two-year zero-coupon bond to immunize this annuity.</p><p>The company uses an annual effective interest rate of 5% to vaue its assets and liabilities.</p><p>Calculate the amount invested today in the two-year zero-coupon bond.</p>","o":["3769","4535","4762","5000","9297"]},{"q":"<p>A loan of 100 is to have all principal and accrued interest paid at the end of five years. Interest accrues at an annual effective rate of 5% for the first two years and at a force of interest at time <i>t</i> in years (<i>t</i> &gt; 2) of <span class=\"inline-formula\">δ<sub><i>t</i></sub> = <span class=\"fraction inline-frac\"><span class=\"frac-num\">1</span><span class=\"frac-den\">1 + <i>t</i></span></span></span>.</p><p>Calculate the equivalent annual effective rate of discount for the five-year period.</p>","o":["10.9%","13.0%","14.6%","15.4%","17.1%"]},{"q":"<p>A loan for 10,000 is to be repaid by level annual payments at the end of each year for ten years. The annual effective interest rate for the loan is 10%, which the bank uses to compute the annual payment and the balance on the loan at the end of each year. However, for balances during each year, the bank uses an annual simple interest rate of 10%.</p><p>Calculate the balance of the loan halfway through the fourth year.</p>","o":["7434","7442","7885","8310","8319"]},{"q":"<p>An annuity writer sells an annual perpetuity-immediate for 16,000. The first payment is 1,000 and the payments decrease by r% each year.</p><p>The annual effective yield rate is 5.7%.</p><p>Calculate r.</p>","o":["0.52","0.55","0.62","0.73","0.91"]},{"q":"<p>An investor purchases two bonds having the same positive annual effective yield rate.</p><p>With respect to the annual effective yield rate, their modified durations are a years and b years, with 0 &lt; a &lt; b.</p><p>One of these two bonds has a Macaulay duration of d years, with a &lt; d &lt; b.</p><p>Determine which of the following is an expression for the Macaulay duration of the other bond, in years.</p>","o":["<span class=\"fraction inline-frac\"><span class=\"frac-num\"><i>bd</i></span><span class=\"frac-den\"><i>a</i></span></span>","<span class=\"fraction inline-frac\"><span class=\"frac-num\"><i>ad</i></span><span class=\"frac-den\"><i>b</i></span></span>","<span class=\"fraction inline-frac\"><span class=\"frac-num\"><i>ab</i></span><span class=\"frac-den\"><i>d</i></span></span>","b + d – a","a + d – b"]},{"q":"<p>A bank issues two 30-year bonds, A and B, each with annual coupons, an annual effective yield rate of 7%, and a face amount of 1000. The total price of these two bonds is 3000.</p><p>Bond B's annual coupon rate is equal to Bond A's annual coupon rate plus 0.5%.</p><p>Calculate the annual coupon rate of Bond A.</p>","o":["10.06%","10.78%","10.90%","11.31%","11.84%"]},{"q":"<p>S perpetuity-immediate is purchased at a price of 5000 based on an annual effective rate of i, where i &gt; 0 . The perpetuity pays 150 in the first year and increases by 10 each year thereafter.</p><p>Calculate i.</p>","o":["5.7%","6.2%","6.7%","7.2%","7.7%"]},{"q":"<p>Jeff has 8000 and would like to purchase a 10,000 bond. In doing so, Jeff takes out a 10 year loan of 2000 from a bank and will make interest-only payments at the end of each month at a nominal rate of 8.0% convertible monthly. He immediately pays 10,000 for a 10-year bond with a par value of 10,000 and 9.0% coupons paid monthly.</p><p>Calculate the annual effective yield rate that Jeff will realize on his 8000 over the 10-year period.</p>","o":["9.30%","9.65%","10.00%","10.35%","10.70%"]},{"q":"<p>Olga buys a 5-year increasing annuity for X.</p><p>Olga will receive 2 at the end of the first month, 4 at the end of the second month, and for each month thereafter the payment increases by 2.</p><p>The annual nominal interest rate is 9% convertible quarterly.</p><p>Calculate X.</p>","o":["2680","2730","2780","2830","2880"]},{"q":"<p>A 30-year bond with par value 1,000 has annual coupons and sells for 1,300. The write down in the first year is 4.60. What is the yield-to-maturity for this bond?</p>","o":["4.73%","4.89%","4.98%","5.15%","5.27%"]},{"q":"<p>A worker is starting an endowment fund for his charity. The fund will accumulate at a nominal annual interest rate of 12% convertible monthly. Beginning today, the worker will deposit 500 monthly for ten years. No deposits or withdrawals will be made for the subsequent ten years. Exactly twenty years from today, monthly payments of X will be made to his charity and continue forever.</p><p>Calculate X.</p>","o":["3270","3572","3758","3796","3834"]},{"q":"<p>The modified duration of a ten-year zero-coupon bond with an annual effective yield rate of i is 9.26 years.</p><p>Based on an annual effective interest rate of i, the Macaulay duration of a ten-year annuity-immediate with level annual payments is D.</p><p>Calculate D.</p>","o":["4.05","4.37","4.51","4.87","4.96"]},{"q":"<p>An <i>n</i>-year bond with semiannual coupons has the following characteristics:</p><div class=\"roman-list\"><div>i) &nbsp; The par value and redemption value are 2500;</div><div>ii) &nbsp; The annual coupon rate is 7% payable semi-annually;</div><div>iii) &nbsp; The annual nominal yield to maturity is 8% convertible semiannually; and</div><div>iv) &nbsp; The book value immediately after the fourth coupon is 8.44 greater than the book value immediately after the third coupon.</div></div><p>Calculate <i>n</i>.</p>","o":["6.5","7.0","9.5","12.0","14.0"]},{"q":"<p>An insurer enters into a four-year contract today. The contract requires the insured to deposit 500 into a fund that earns an annual effective rate of 5.0%, and from which all claims will be paid. The insurer expects that 100 in claims will be paid at the end of each year, for the next four years. At the end of the fourth year, after all claims are paid, the insurer is required to return 75% of the remaining fund balance to the insured.</p><p>To issue this policy, the insurer incurs 100 in expenses today. It also collects a fee of 125 at the end of two years.</p><p>Calculate the insurer’s yield rate.</p>","o":["9%","24%","39%","54%","69%"]},{"q":"<p>A debt is amortized with 60 equal monthly payments at an annual effective interest rate of 12%. The amount of principal in the third payment is 900.</p><p>Calculate the amount of principal in the 33rd payment.</p>","o":["668","900","1008","1195","1213"]},{"q":"<p>For a given interest rate i &gt; 0, the present value of a 20-year continuous annuity of one dollar per year is equal to 1.5 times the present value of a 10-year continuous annuity of one dollar per year.</p><p>Calculate the accumulated value of a 7-year continuous annuity of one dollar per year.</p>","o":["5.36","5.55","8.70","9.01","9.33"]},{"q":"<p>A perpetuity pays 1 at the beginning of each three-month period. Another perpetuity pays X at the beginning of each four-year period. Using an annual effective interest rate of i, each perpetuity has a present value of 300.</p><p>Calculate X.</p>","o":["15.41","15.61","15.91","16.21","16.41"]},{"q":"<p>Bruce and Robbie each open up new bank accounts at time 0. Bruce deposits 100 into his bank account, and Robbie deposits 50 into his. Each account earns the same annual effective interest rate.</p><p>The amount of interest earned in Bruce's account during the 11th year is equal to X. The amount of interest earned in Robbie's account during the 17th year is also equal to X.</p><p>Calculate X.</p>","o":["28.00","31.30","34.60","36.70","38.90"]},{"q":"<p>A 5-year loan of 500,000 with an annual effective discount rate of 8% is to be repaid by level end-of-year payments.</p><p>If the first four payments had been rounded up to the next multiple of 1,000, the final payment would be X.</p><p>Calculate X.</p>","o":["103,500","111,700","115,200","125,200","127,500"]},{"q":"<p>You are given the following information with respect to a bond:</p><div class=\"roman-list\"><div>(i) &nbsp; par value: 1000</div><div>(ii) &nbsp; term to maturity: 3 years</div><div>(iii) &nbsp; annual coupon rate: 6% payable annually</div></div><p>You are also given that the one, two, and three year annual spot interest rates are 7%, 8%, and 9% respectively.</p><p>The bond is sold at a price equal to its value.</p><p>Calculate the annual effective yield rate for the bond <i>i</i>.</p>","o":["8.1%","8.3%","8.5%","8.7%","8.9%"]},{"q":"<p>A zero-coupon bond with a face value of 1000 sells for a price of 600 and matures in n years, where n is a whole number.</p><p>A second bond has the same price, same time until maturity, and same annual effective yield. It pays annual coupons at an annual rate equal to 50% of the annual effective yield rate.</p><p>Calculate the face value of the second bond.</p>","o":["666.67","750.00","774.60","800.00","826.40"]},{"q":"<p>Seth repays a 30-year loan with a payment at the end of each year. Each of the first 20 payments is 1200, and each of the last 10 payments is 900. Interest on the loan is at an annual effective rate of i, i &gt; 0. The interest portion of the 11th payment is twice the interest portion of the 21st payment.</p><p>Calculate the interest portion of the 21st payment.</p>","o":["250","275","300","325","There is not enough information to calculate the interest portion of the 21st payment."]},{"q":"<p>Which of the following statements regarding immunization are true?</p><div class=\"roman-list\"><div>I. &nbsp; If long-term interest rates are lower than short-term rates, the need for immunization is reduced.</div><div>II. &nbsp; Either Macaulay or modified duration can be used to develop an immunization strategy.</div><div>III. &nbsp; Both processes of matching the present values of the flows or the flows themselves will produce exact matching.</div></div>","o":["I only","II only","III only","I, II and III","The correct answer is not given by (A), (B), (C), or (D)."]},{"q":"<p>Bond X is a 20-year bond with annual coupons and the following characteristics:</p><div class=\"roman-list\"><div>i) &nbsp; Par value is 1000.</div><div>ii) &nbsp; The annual coupon rate is 10%.</div><div>iii) &nbsp; Bond X is callable at par on any of the last five coupon dates.</div></div><p>Calculate the maximum purchase price for Bond X that will guarantee an annual effective yield rate of at least 5%.</p>","o":["1519","1542","1570","1596","1623"]},{"q":"<p>Deposits of 100 are made to an account today and one year from today. The annual force of interest at time <i>t</i> in years for this account is:</p><div class=\"math-block\">δ<sub><i>t</i></sub> = 0.03 + 0.005<i>t</i>, &nbsp; 0 ≤ <i>t</i> ≤ 3</div><p>Calculate the account balance two years from today.</p>","o":["211.07","211.87","216.05","216.79","220.24"]},{"q":"<p>An annuity provides level payments of 1000 every six months for a fixed period.</p><p>Using an annual effective interest rate of i, the future value of this annuity at the time of the last payment is 19,549.25 and the present value of this annuity at the time of the first payment is 7,968.89.</p><p>Calculate i.</p>","o":["7.4%","8.5%","15.4%","17.0%","17.7%"]},{"q":"<p>A student takes out a loan for 30,000. The annual nominal interest rate is 9%, convertible semiannually.</p><p>The student pays off the loan in five years with monthly payments beginning one month from today. The first payment is 500, and each subsequent payment is <i>X</i> more than the previous payment.</p><p>Determine which of the following is an equation of value that can be used to solve for <i>X</i>.</p>","o":["<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"30,000 equals the sum from n equals 0 to 60 of 500+nX over (1.015) to the n over 2\"><mn>30,000</mn><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mn>60</mn></munderover><mfrac><mrow><mn>500</mn><mo>+</mo><mi>n</mi><mi>X</mi></mrow><msup><mrow><mo>(</mo><mn>1.015</mn><mo>)</mo></mrow><mfrac><mi>n</mi><mn>2</mn></mfrac></msup></mfrac></math>","<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"30,000 equals the sum from n equals 0 to 60 of 500+nX over (1.045) to the n over 6\"><mn>30,000</mn><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mn>60</mn></munderover><mfrac><mrow><mn>500</mn><mo>+</mo><mi>n</mi><mi>X</mi></mrow><msup><mrow><mo>(</mo><mn>1.045</mn><mo>)</mo></mrow><mfrac><mi>n</mi><mn>6</mn></mfrac></msup></mfrac></math>","<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"30,000 equals the sum from n equals 1 to 60 of 500+nX over (1.045) to the n over 6\"><mn>30,000</mn><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mn>60</mn></munderover><mfrac><mrow><mn>500</mn><mo>+</mo><mi>n</mi><mi>X</mi></mrow><msup><mrow><mo>(</mo><mn>1.045</mn><mo>)</mo></mrow><mfrac><mi>n</mi><mn>6</mn></mfrac></msup></mfrac></math>","<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"30,000 equals the sum from n equals 1 to 60 of 500+(n−1)X over (1.015) to the n over 2\"><mn>30,000</mn><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mn>60</mn></munderover><mfrac><mrow><mn>500</mn><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>X</mi></mrow><msup><mrow><mo>(</mo><mn>1.015</mn><mo>)</mo></mrow><mfrac><mi>n</mi><mn>2</mn></mfrac></msup></mfrac></math>","<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\" aria-label=\"30,000 equals the sum from n equals 1 to 60 of 500+(n−1)X over (1.045) to the n over 6\"><mn>30,000</mn><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mn>60</mn></munderover><mfrac><mrow><mn>500</mn><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>X</mi></mrow><msup><mrow><mo>(</mo><mn>1.045</mn><mo>)</mo></mrow><mfrac><mi>n</mi><mn>6</mn></mfrac></msup></mfrac></math>"],"long":true},{"q":"<p>A bank issues two bonds with the same annual effective yield rate. The first bond is a 10-year zero-coupon bond with a price of 3000 and a face amount of 5000. The second bond is a 15-year bond providing quarterly coupons, with a price of 1000 and a face amount of 950.</p><p>Calculate the annual coupon rate for the second bond.</p>","o":["5.24%","5.36%","5.58%","5.65%","5.76%"]},{"q":"<p>A loan of 4000 has an annual effective interest rate of 5%. The loan is repaid by payments of 250 at the end of each year for ten years along with a final balloon payment at the end of the eleventh year.</p><p>Calculate the outstanding loan balance at the beginning of the seventh year.</p>","o":["3593","3660","3790","3856","3910"]}];
+const salts = ["c7f59519ba46", "0732f0422762", "8397871f8019", "e20100c84ea6", "c52c810b124e", "a1b82bfa918a", "33c9548f7a78", "87555805a7d5", "ab8d6959a6ce", "0df030348bd1", "772c01819398", "ec411123ff8e", "5bfbfa3918f9", "b3aaafc7ea9d", "dd47085b35c6", "38bce8886a37", "e9f0c1a976b0", "3ac654c1eb9b", "67b3969cca33", "31467ccee3fd", "3ed5f1c5862d", "65186fbd7f4c", "1a1b4fa3dba9", "96081e724bbe", "70d9014480b8", "39f39ff219cd", "446d9ae7d1a2", "b45f3c409643", "002b5957b1b2", "c32ba58fbcd0"];
+const targetHashes = [4072997727, 2316707394, 4090502052, 2088310815, 384200648, 2052539114, 177625082, 1474195245, 2842414257, 4078287293, 3438006343, 2476507083, 1436410781, 3592057814, 2969951528, 2056342520, 2409578882, 841957826, 3300032861, 1454794583, 2492612967, 948025343, 1535031798, 3976203972, 168401027, 1669104375, 1008608839, 1167240201, 4205295027, 3056110809];
+const letters = ["A","B","C","D","E"];
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let started = false;
+let submitted = false;
+let duration = 2 * 60 * 60 + 32 * 60;
+let remaining = duration;
+let timerHandle = null;
+let startTimestamp = null;
+
+const $ = s => document.querySelector(s);
+const startScreen = $("#startScreen"), examView = $("#examView"), resultScreen = $("#resultScreen");
+const timer = $("#timer"), questionEl = $("#question"), optionsEl = $("#options");
+const qnum = $("#qnum"), progress = $("#progress"), prevBtn = $("#prevBtn"), nextBtn = $("#nextBtn");
+
+function formatTime(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const h = String(Math.floor(sec/3600)).padStart(2,"0");
+  const m = String(Math.floor((sec%3600)/60)).padStart(2,"0");
+  const s = String(sec%60).padStart(2,"0");
+  return `${h}:${m}:${s}`;
+}
+
+function tick() {
+  if (!started || submitted) return;
+  const elapsed = Math.floor((Date.now() - startTimestamp)/1000);
+  remaining = Math.max(0, duration - elapsed);
+  timer.textContent = formatTime(remaining);
+  if (remaining <= 0) {
+    clearInterval(timerHandle);
+    submitExam(true);
+  }
+}
+
+function startExam() {
+  started = true; submitted = false; current = 0; answers = Array(questions.length).fill(null);
+  remaining = duration; startTimestamp = Date.now();
+  startScreen.style.display = "none"; resultScreen.style.display = "none"; examView.classList.add("active");
+  timer.textContent = formatTime(remaining);
+  timerHandle = setInterval(tick, 500);
+  buildStatus();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = questions[current];
+  qnum.textContent = `Question ${current+1}`;
+  progress.textContent = `${current+1} of ${questions.length}`;
+  questionEl.innerHTML = item.q;
+  optionsEl.className = "options" + (item.long ? " long" : "");
+  optionsEl.innerHTML = "";
+  item.o.forEach((opt, idx) => {
+    const label = document.createElement("label");
+    label.className = "option" + (answers[current] === letters[idx] ? " selected" : "");
+    label.innerHTML = `<input type="radio" name="q${current}" value="${letters[idx]}" ${answers[current]===letters[idx] ? "checked" : ""}>
+      <span class="letter">(${letters[idx]})</span><span>${opt}</span>`;
+    label.querySelector("input").addEventListener("change", e => {
+      answers[current] = e.target.value;
+      [...optionsEl.querySelectorAll(".option")].forEach(x => x.classList.remove("selected"));
+      label.classList.add("selected");
+      updateStatus();
+    });
+    optionsEl.appendChild(label);
+  });
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current === questions.length - 1;
+  updateStatus();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function buildStatus() {
+  const grid = $("#statusGrid"); grid.innerHTML = "";
+  questions.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "status-item"; b.dataset.i = i;
+    b.innerHTML = `<span>${i+1}.</span><span class="dot"></span>`;
+    b.addEventListener("click", () => {
+      current = i; renderQuestion(); closeDrawer();
+    });
+    grid.appendChild(b);
+  });
+  updateStatus();
+}
+
+function updateStatus() {
+  document.querySelectorAll(".status-item").forEach((b,i) => {
+    b.classList.toggle("answered", !!answers[i]);
+    b.classList.toggle("current", i === current);
+  });
+}
+
+function openDrawer() {
+  if (!started || submitted) return;
+  $("#statusDrawer").classList.add("open");
+  $("#drawerBackdrop").classList.add("open");
+  $("#statusDrawer").setAttribute("aria-hidden","false");
+  $("#statusToggle").setAttribute("aria-expanded","true");
+}
+function closeDrawer() {
+  $("#statusDrawer").classList.remove("open");
+  $("#drawerBackdrop").classList.remove("open");
+  $("#statusDrawer").setAttribute("aria-hidden","true");
+  $("#statusToggle").setAttribute("aria-expanded","false");
+}
+
+function fnv1a(str) {
+  let h = 0x811c9dc5;
+  const bytes = new TextEncoder().encode(str);
+  for (const b of bytes) {
+    h ^= b;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+
+function correctLetter(i) {
+  return letters.find(letter => fnv1a(`${i+1}|${letter}|${salts[i]}`) === targetHashes[i]) || null;
+}
+
+function isCorrect(i) {
+  return answers[i] !== null && answers[i] === correctLetter(i);
+}
+
+function scoreExam() {
+  return answers.filter((_, i) => isCorrect(i)).length;
+}
+
+function renderResults() {
+  const rightEl = $("#correctList"), wrongEl = $("#incorrectList"), blankEl = $("#unansweredList");
+  rightEl.replaceChildren(); wrongEl.replaceChildren(); blankEl.replaceChildren();
+  let right = 0, wrong = 0, blank = 0;
+  answers.forEach((selected, i) => {
+    const correct = correctLetter(i);
+    const passed = isCorrect(i);
+    const entry = document.createElement("div");
+    entry.className = `review-entry ${passed ? "correct" : "incorrect"}`;
+    const number = document.createElement("strong");
+    number.textContent = `Question ${i + 1}`;
+    const explanation = document.createElement("span");
+    explanation.textContent = passed ? `Your answer: ${selected} — Correct` :
+      `Your answer: ${selected || "Unanswered"} — Correct answer: ${correct}`;
+    entry.append(number, explanation);
+    if (passed) { right++; rightEl.appendChild(entry); }
+    else if (selected) { wrong++; wrongEl.appendChild(entry); }
+    else { blank++; blankEl.appendChild(entry); }
+  });
+  $("#correctCount").textContent = right;
+  $("#incorrectCount").textContent = wrong;
+  $("#unansweredCount").textContent = blank;
+  if (!right) rightEl.textContent = "None.";
+  if (!wrong) wrongEl.textContent = "None.";
+  if (!blank) blankEl.textContent = "None.";
+}
+
+function submitExam(auto=false) {
+  if (submitted) return;
+  if (!auto) {
+    const unanswered = answers.filter(x => !x).length;
+    const msg = unanswered
+      ? `You have ${unanswered} unanswered question${unanswered===1?"":"s"}. Submit the exam now?`
+      : "Submit the exam now? You will not be able to change your answers.";
+    if (!window.confirm(msg)) return;
+  }
+  submitted = true;
+  clearInterval(timerHandle);
+  closeDrawer();
+  examView.classList.remove("active");
+  const correct = scoreExam();
+  const pct = (100 * correct / questions.length).toFixed(1);
+  $("#resultScore").textContent = `${pct}%`;
+  renderResults();
+  const answeredCount = answers.filter(Boolean).length;
+  const elapsed = duration - remaining;
+  $("#resultMeta").textContent = `${answeredCount} of ${questions.length} questions answered. Time used: ${formatTime(elapsed)}.${auto ? " The exam was submitted automatically when time expired." : ""}`;
+  resultScreen.style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("#startBtn").addEventListener("click", startExam);
+$("#prevBtn").addEventListener("click", () => { if (current > 0) {current--; renderQuestion();} });
+$("#nextBtn").addEventListener("click", () => { if (current < questions.length-1) {current++; renderQuestion();} });
+$("#submitBtn").addEventListener("click", () => submitExam(false));
+$("#statusToggle").addEventListener("click", () => {
+  $("#statusDrawer").classList.contains("open") ? closeDrawer() : openDrawer();
+});
+$("#closeDrawer").addEventListener("click", closeDrawer);
+$("#drawerBackdrop").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeDrawer();
+});
+$("#restartBtn").addEventListener("click", () => {
+  if (!window.confirm("Restart the exam and clear all selected answers?")) return;
+  resultScreen.style.display = "none";
+  startScreen.style.display = "block";
+  timer.textContent = "02:32:00";
+  answers = Array(questions.length).fill(null);
+  current = 0; started = false; submitted = false; remaining = duration;
+});
+
+timer.textContent = formatTime(duration);
+</script>
+</body>
+</html>

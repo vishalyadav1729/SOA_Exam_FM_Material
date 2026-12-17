@@ -33,7 +33,8 @@ When looking up a worked solution, use the **SOA sample-bank number** printed ne
 
 ## Official SOA resources
 
-- [Exam FM study page and syllabus](https://www.soa.org/education/exam-req/edu-exam-fm-detail/study/) — choose the syllabus for your exam sitting.
+- [Exam FM study page](https://www.soa.org/education/exam-req/edu-exam-fm-detail/study/).
+- [Exam FM syllabus](https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-02-exam-fm-syllabus.pdf) — February sitting.
 - [Official sample questions](https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf) and [official sample solutions](https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf) — practice individual questions and review the SOA’s solutions.
 - [Free SOA online sample exam](https://www.soa.org/education/exam-req/syllabus-study-materials/edu-exam-p-online-sample/) — select **Online Sample FM Exam**.
 

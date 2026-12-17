@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Interest Reinvestment Practice · Exam FM</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f5f1;
+      --card: #fff;
+      --ink: #142e2c;
+      --muted: #4d625d;
+      --line: #d9e2dc;
+      --accent: #075b4e;
+      --accent-soft: #ebf4ef;
+      --good: #146047;
+      --good-bg: #eaf7ef;
+      --good-line: #8cbea4;
+      --bad: #922f29;
+      --bad-bg: #fff0ed;
+      --bad-line: #dfaaa3;
+      --focus: #1768a0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button { font: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .top { background: var(--card); border-bottom: 1px solid var(--line); }
+    .top-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 19px 21px; }
+    .exam { margin: 0 0 5px; color: var(--accent); font-size: .77rem; font-weight: 760; letter-spacing: .1em; }
+    h1 { margin: 0; font: 600 clamp(1.8rem, 3.5vw, 2.5rem)/1.13 Georgia, serif; letter-spacing: -.022em; }
+    .control { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 9px; padding: 8px 15px; border: 1px solid var(--line); background: white; color: var(--ink); font-weight: 650; white-space: nowrap; }
+    .control:hover:not(:disabled) { background: var(--accent-soft); border-color: #a4bcb0; }
+    .control:disabled { color: #61716a; background: #f5f7f4; }
+    .primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .primary:hover:not(:disabled) { background: #03473c; border-color: #03473c; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(248px, 290px); gap: 22px; align-items: start; padding-block: 25px 36px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 6px 24px #18382b0a; }
+    .quiz { padding: clamp(18px, 3vw, 30px); }
+    .question-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 15px; }
+    h2 { margin: 0; font-size: 1.08rem; font-weight: 760; }
+    .section-name { margin: 0; color: var(--accent); font-weight: 690; font-size: .88rem; }
+    .stem { font: 1.09rem/1.52 Georgia, serif; }
+    .stem p { margin: 0 0 .72em; }
+    .stem p:last-child { margin-bottom: 0; }
+    .choices { display: grid; gap: 7px; margin-top: 16px; }
+    .choice { display: flex; align-items: center; gap: 11px; min-height: 47px; width: 100%; padding: 6px 12px; text-align: left; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; }
+    .choice:hover:not([aria-disabled="true"]) { background: var(--accent-soft); border-color: #8eb3a3; }
+    .choice[aria-disabled="true"] { cursor: default; }
+    .letter { display: grid; min-width: 29px; height: 29px; place-items: center; border-radius: 6px; background: #edf1ed; color: #39534b; font-size: .85rem; font-weight: 770; }
+    .answer { flex: 1; font-weight: 610; }
+    .choice-note { text-align: right; font-size: .81rem; font-weight: 710; }
+    .choice.is-right { color: var(--good); background: var(--good-bg); border-color: var(--good-line); }
+    .choice.is-wrong { color: var(--bad); background: var(--bad-bg); border-color: var(--bad-line); }
+    .choice.is-right .letter { color: var(--good); background: #d5eddf; }
+    .choice.is-wrong .letter { color: var(--bad); background: #f8d9d5; }
+    .feedback { margin-top: 15px; padding: 12px 14px; border-radius: 9px; border: 1px solid; }
+    .feedback.is-right { border-color: var(--good-line); background: var(--good-bg); }
+    .feedback.is-wrong { border-color: var(--bad-line); background: var(--bad-bg); }
+    .feedback h3 { margin: 0 0 4px; font-size: .98rem; }
+    .feedback.is-right h3 { color: var(--good); }
+    .feedback.is-wrong h3 { color: var(--bad); }
+    .feedback p { margin: 0; font-size: .9rem; line-height: 1.45; }
+    .pagination { display: flex; justify-content: space-between; gap: 10px; margin-top: 19px; }
+    .progress-card { padding: 20px; }
+    .progress-card h2 { font-size: 1rem; }
+    .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 13px 0 12px; }
+    .numbers > div { padding: 9px 10px; border-radius: 8px; background: #f2f5f1; }
+    dt { font-size: .78rem; color: var(--muted); }
+    dd { margin: 2px 0 0; color: var(--ink); font-size: 1.13rem; font-weight: 760; font-variant-numeric: tabular-nums; }
+    progress { appearance: none; display: block; width: 100%; height: 6px; overflow: hidden; border: none; border-radius: 4px; background: #e3ebe5; color: var(--accent); }
+    progress::-webkit-progress-bar { background: #e3ebe5; }
+    progress::-webkit-progress-value { background: var(--accent); }
+    progress::-moz-progress-bar { background: var(--accent); }
+    .jump { margin-top: 18px; }
+    .jump-section { margin: 0 0 14px; }
+    .jump-section:last-child { margin-bottom: 0; }
+    .jump h3 { margin: 0 0 7px; font-size: .82rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .number { display: grid; position: relative; place-items: center; min-height: 42px; border-radius: 7px; border: 1px solid var(--line); background: white; color: var(--ink); font-size: .85rem; font-weight: 680; }
+    .number:hover { border-color: #82ab9b; }
+    .number[aria-current="true"] { box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent); }
+    .number.is-right { background: var(--good-bg); color: var(--good); }
+    .number.is-wrong { background: var(--bad-bg); color: var(--bad); }
+    .mark { position: absolute; right: 3px; top: 2px; font-size: .62rem; line-height: 1; }
+    .rounding { margin: 15px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.4; }
+    .complete { margin: 12px 0 0; padding: 9px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: .86rem; font-weight: 700; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .progress-card { padding: 17px; }
+      .jump { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+      .jump-section { margin: 0; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 24px); }
+      .top-inner { gap: 10px; padding-block: 14px 16px; }
+      .layout { padding-top: 13px; }
+      h1 { font-size: 1.63rem; }
+      .control { padding-inline: 11px; font-size: .88rem; }
+      .question-meta { margin-bottom: 12px; }
+      .stem { font-size: 1.02rem; }
+      .jump { grid-template-columns: 1fr; }
+      .number { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <p class="exam">EXAM FM</p>
+        <h1>Interest Reinvestment Practice</h1>
+      </div>
+      <button id="restart" class="control" type="button">Restart quiz</button>
+    </div>
+  </header>
+
+  <noscript><p class="wrap">Open this HTML file in a browser with JavaScript enabled to answer the questions.</p></noscript>
+
+  <main class="wrap layout" id="layout" hidden>
+    <article class="card quiz" aria-labelledby="question-heading">
+      <div class="question-meta">
+        <h2 id="question-heading" tabindex="-1"></h2>
+        <p id="section-name" class="section-name"></p>
+      </div>
+      <div id="question-text" class="stem"></div>
+      <div id="choices" class="choices" role="group" aria-label="Answer choices"></div>
+      <div class="feedback" id="feedback" hidden>
+        <h3 id="result-title"></h3>
+        <p><strong>Solution</strong> <span id="timing-check"></span></p>
+      </div>
+      <nav class="pagination" aria-label="Question navigation">
+        <button id="previous" type="button" class="control">Previous</button>
+        <button id="next" type="button" class="control primary">Next question</button>
+      </nav>
+    </article>
+
+    <aside class="card progress-card" aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Progress</h2>
+      <dl class="numbers">
+        <div><dt>Answered</dt><dd id="answered-count"></dd></div>
+        <div><dt>Correct</dt><dd id="correct-count"></dd></div>
+      </dl>
+      <progress id="progress" value="0" aria-label="Answered questions"></progress>
+      <p id="complete" class="complete" hidden></p>
+      <nav class="jump" aria-label="Jump to a question" id="question-index"></nav>
+      <p class="rounding">Choose the closest answer. Aim for 50 minutes total. Calculator solutions use END with P/Y = C/Y = 1.</p>
+    </aside>
+  </main>
+  <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="announcement"></div>
+
+  <script type="application/json" id="quiz-data">[{"number": 1, "text": "A donor places 18,000 in a certificate earning 6.2% annual effective. At each year-end, all the interest is moved into a savings account earning 4.4% annual effective. The certificate principal stays invested. The savings account starts at zero.\n\nCalculate the total amount in both accounts immediately after the seventh transfer.", "options": ["25,812", "26,922", "27,315", "27,425", "28,431"], "correct": 1, "checkpoint": "The certificate still holds 18,000. Every transfer is 18,000 × 0.062 = 1,116. In END, use N = 7, I/Y = 4.4, PV = 0, PMT = −1,116, and CPT FV for the savings account. Add 18,000."}, {"number": 2, "text": "A fund initially holds 16,000 and earns an annual effective interest rate i. At the end of each year the interest earned is transferred to a separate fund earning 5% annual effective. The principal remains in the original fund.\n\nImmediately after the fifth transfer, the separate fund holds 4,800. Calculate i.", "options": ["4.41%", "5.17%", "5.43%", "5.70%", "6.00%"], "correct": 2, "checkpoint": "The five transfers are level because the original principal is constant. Solve in END with N = 5, I/Y = 5, PV = 0, FV = 4,800, and CPT PMT. Its magnitude is 16,000i. Divide that magnitude by 16,000."}, {"number": 3, "text": "An investor deposits 12,500 into an account earning 8% nominal annual interest convertible quarterly. At each year-end, all of that year’s interest is put into a second account. The original principal stays in the first account.\n\nThe second account starts at zero and has a balance of 6,960 just after the sixth transfer. Calculate its annual effective interest rate.", "options": ["3.39%", "4.32%", "4.72%", "5.12%", "5.91%"], "correct": 2, "checkpoint": "Calculate each annual transfer as 12,500[(1.02)⁴ − 1]. It goes into the second account at year-end. In END, enter N = 6, PV = 0, PMT = negative annual transfer, FV = 6,960, then CPT I/Y."}, {"number": 4, "text": "At the beginning of each year for four years, a saver deposits 2,200 into a fund earning 7.5% annual effective. At each year-end, all interest earned in that fund is moved to a separate account earning 5% annual effective. All deposits remain in the original fund.\n\nCalculate the combined value immediately after the fourth transfer.", "options": ["9,823", "10,450", "10,535", "10,578", "10,621"], "correct": 2, "checkpoint": "The principal at the end is 8,800. The transfers at years 1 through 4 are 165, 330, 495, and 660. Accumulate those four amounts to year 4 at 5% and add 8,800. The 660 arrives exactly at the valuation date."}, {"number": 5, "text": "A business puts 1,600 into a reserve at the start of each of six years. The reserve earns i annual effective. It transfers each year’s interest to an account earning 4.5% annual effective at the end of that year. The reserve retains all six deposits.\n\nThe accounts total 11,750 immediately after the transfer at the end of year 6. Calculate i.", "options": ["5.93%", "6.09%", "6.20%", "6.40%", "8.43%"], "correct": 0, "checkpoint": "The six transfers are 1,600i × (1, 2, …, 6). Their accumulated value is 11,750 − 9,600. In END, use N = 6, I/Y = 4.5, PV = 0, PMT = −1 and CPT FV to get s(6). The increasing factor Is(6) is [1.045 × s(6) − 6]/0.045. Divide 2,150 by 1,600 × Is(6)."}, {"number": 6, "text": "A company deposits 2,400 into a reserve at the end of each of seven years. The reserve earns 6% annual effective. At each year-end, the interest earned during that year is transferred to a separate fund earning 4% annual effective. The reserve retains all deposits.\n\nCalculate the combined balance at the end of year 7, after that year’s deposit and transfer.", "options": ["19,079", "19,824", "19,909", "19,980", "20,034"], "correct": 4, "checkpoint": "The year-1 deposit is made at year-end, so the first interest transfer is at year 2. The six nonzero transfers are 144 × (1, 2, …, 6). Add 144 × Is(6, 4%) to the principal of 16,800. In END, compute s(6) with unit PMT, then use Is(6) = [1.04 × s(6) − 6]/0.04."}, {"number": 7, "text": "A fund opens with 12,000 and earns 6% annual effective. At the end of each of the next four years, the fund transfers the interest earned that year plus 3,000 of principal into another fund earning 4% annual effective. The second fund starts empty.\n\nCalculate the value of the second fund just after the fourth transfer.", "options": ["13,800", "13,923", "14,688", "15,275", "15,797"], "correct": 2, "checkpoint": "The opening principal is 12,000, 9,000, 6,000, and 3,000. Add each year’s interest to its 3,000 repayment to obtain transfers of 3,720, 3,540, 3,360, and 3,180. Accumulate those four amounts at 4% to year 4."}, {"number": 8, "text": "An investor pays 9,600 for a 12-year bond with face amount and redemption value of 10,000. The bond has a 7% annual coupon rate payable semiannually. The investor immediately reinvests the coupons at 4.8% nominal annual interest convertible semiannually and holds the bond to maturity.\n\nCalculate the investor’s annual effective yield over the 12 years.", "options": ["3.35%", "5.57%", "6.56%", "6.82%", "6.93%"], "correct": 3, "checkpoint": "The coupon is 350 every half-year. In END, use N = 24, I/Y = 2.4, PV = 0, PMT = −350, and CPT FV. Add the 10,000 redemption to FV. Divide by 9,600, take the 12th root, and subtract 1."}, {"number": 9, "text": "A lender advances 48,000 today. The borrower repays the loan with eight level annual payments beginning in one year, calculated at 7.5% annual effective. The lender reinvests each payment at 5% annual effective through the end of year 8.\n\nCalculate the lender’s annual effective yield over the eight years.", "options": ["4.20%", "5.00%", "6.30%", "6.95%", "7.50%"], "correct": 2, "checkpoint": "In END, use N = 8, I/Y = 7.5, PV = 48,000, FV = 0, and CPT PMT for the loan payments. Keep that negative PMT and N, set PV = 0 and I/Y = 5, then CPT FV to find final wealth. Compute (FV/48,000)^(1/8) − 1."}, {"number": 10, "text": "A six-year bond with face amount and redemption value of 12,000 pays annual coupons at 5.5%. The buyer reinvests every coupon at 4.5% annual effective and holds the bond to maturity. The annual effective yield realized by the buyer over the six years is 6.2%.\n\nCalculate the original purchase price.", "options": ["10,881", "11,125", "11,454", "11,593", "12,619"], "correct": 2, "checkpoint": "Reinvest the level annual coupons of 660. In END, use N = 6, I/Y = 4.5, PV = 0, PMT = −660, and CPT FV. Add 12,000 to FV. Discount that final wealth six years at the realized yield of 6.2%."}]</script>
+  <script>
+    'use strict';
+    const questions = JSON.parse(document.getElementById('quiz-data').textContent);
+    const letters = 'ABCDE';
+    const sections = [
+      { title: 'Interest Reinvestment', start: 0, end: questions.length }
+    ];
+    const answers = Array(questions.length).fill(null);
+    let current = 0;
+
+    const byId = id => document.getElementById(id);
+    const heading = byId('question-heading');
+    const questionText = byId('question-text');
+    const choiceGroup = byId('choices');
+    const feedback = byId('feedback');
+    const announcement = byId('announcement');
+    const progress = byId('progress');
+    const complete = byId('complete');
+    const previous = byId('previous');
+    const next = byId('next');
+    const restart = byId('restart');
+    progress.max = questions.length;
+
+    function element(tag, className, content) {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = content;
+      return node;
+    }
+
+    const options = [...letters].map((letter, index) => {
+      const button = element('button', 'choice', '');
+      button.type = 'button';
+      const value = element('span', 'answer', '');
+      const note = element('span', 'choice-note', '');
+      button.append(element('span', 'letter', letter), value, note);
+      button.addEventListener('click', () => grade(index));
+      choiceGroup.append(button);
+      return { button, value, note };
+    });
+
+    const questionIndex = [];
+    for (const section of sections) {
+      const group = element('div', 'jump-section', '');
+      group.append(element('h3', '', section.title));
+      const grid = element('div', 'grid', '');
+      questions.slice(section.start, section.end).forEach(question => {
+        const button = element('button', 'number', String(question.number));
+        const mark = element('span', 'mark', '');
+        mark.setAttribute('aria-hidden', 'true');
+        button.type = 'button';
+        button.append(mark);
+        button.addEventListener('click', () => goTo(question.number - 1));
+        grid.append(button);
+        questionIndex.push({ button, mark });
+      });
+      group.append(grid);
+      byId('question-index').append(group);
+    }
+
+    function resultText(question, answer) {
+      if (answer === question.correct) return 'Correct';
+      return `Incorrect. The correct answer is ${letters[question.correct]} (${question.options[question.correct]}).`;
+    }
+
+    function showAnswer() {
+      const question = questions[current];
+      const selection = answers[current];
+      const answered = selection !== null;
+      for (const [index, option] of options.entries()) {
+        const isCorrectOption = answered && index === question.correct;
+        const isWrongSelection = answered && index === selection && index !== question.correct;
+        option.value.textContent = question.options[index];
+        option.note.textContent = isCorrectOption ? 'Correct answer' : isWrongSelection ? 'Your answer' : '';
+        option.button.classList.toggle('is-right', isCorrectOption);
+        option.button.classList.toggle('is-wrong', isWrongSelection);
+        if (answered) option.button.setAttribute('aria-disabled', 'true');
+        else option.button.removeAttribute('aria-disabled');
+      }
+      feedback.hidden = !answered;
+      feedback.classList.toggle('is-right', answered && selection === question.correct);
+      feedback.classList.toggle('is-wrong', answered && selection !== question.correct);
+      byId('result-title').textContent = answered ? resultText(question, selection) : '';
+      byId('timing-check').textContent = answered ? question.checkpoint : '';
+    }
+
+    function showProgress() {
+      let answered = 0;
+      let correct = 0;
+      for (const [index, item] of questionIndex.entries()) {
+        const selection = answers[index];
+        const isAnswered = selection !== null;
+        const isCorrect = isAnswered && selection === questions[index].correct;
+        answered += Number(isAnswered);
+        correct += Number(isCorrect);
+        item.button.classList.toggle('is-right', isCorrect);
+        item.button.classList.toggle('is-wrong', isAnswered && !isCorrect);
+        item.mark.textContent = isAnswered ? (isCorrect ? '✓' : '×') : '';
+        item.button.setAttribute('aria-label', `Question ${index + 1}, ${isAnswered ? (isCorrect ? 'correct' : 'incorrect') : 'unanswered'}`);
+        if (index === current) item.button.setAttribute('aria-current', 'true');
+        else item.button.removeAttribute('aria-current');
+      }
+      progress.value = answered;
+      byId('answered-count').textContent = `${answered} / ${questions.length}`;
+      byId('correct-count').textContent = String(correct);
+      complete.hidden = answered !== questions.length;
+      complete.textContent = complete.hidden ? '' : `Quiz complete. ${correct} of ${questions.length} correct.`;
+      restart.disabled = answered === 0 && current === 0;
+    }
+
+    function goTo(index, focus = true) {
+      current = index;
+      const question = questions[current];
+      heading.textContent = `Question ${question.number} of ${questions.length}`;
+      byId('section-name').textContent = sections.find(section => current >= section.start && current < section.end).title;
+      const paragraphs = question.text.split('\n\n').map(text => element('p', '', text));
+      questionText.replaceChildren(...paragraphs);
+      previous.disabled = current === 0;
+      next.disabled = current === questions.length - 1;
+      announcement.textContent = '';
+      showAnswer();
+      showProgress();
+      if (focus) heading.focus();
+    }
+
+    function grade(index) {
+      if (answers[current] !== null) return;
+      answers[current] = index;
+      const question = questions[current];
+      showAnswer();
+      showProgress();
+      announcement.textContent = `${resultText(question, index)} Solution. ${question.checkpoint}`;
+      if (feedback.getBoundingClientRect().bottom > window.innerHeight) {
+        feedback.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    previous.addEventListener('click', () => goTo(current - 1));
+    next.addEventListener('click', () => goTo(current + 1));
+    restart.addEventListener('click', () => {
+      answers.fill(null);
+      goTo(0);
+      announcement.textContent = 'Quiz restarted.';
+    });
+    goTo(0, false);
+    byId('layout').hidden = false;
+  </script>
+</body>
+</html>

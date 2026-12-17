@@ -3,7 +3,7 @@ This is the material that I have developed while preparing for the Society of Ac
 
 ## Start here
 
-1. Open [Practice Paper 02](Full_length_question_papers/Exam_FM_Practice_Paper_01.html). It has **30 multiple-choice questions** and a **2-hour 30-minute timer**.
+1. Open [Practice Paper 01](Full_length_question_papers/Exam_FM_Practice_Paper_01.html). It has **30 multiple-choice questions** and a **2-hour 30-minute timer**.
 2. On the GitHub file page, click **Download raw file** in the upper-right corner of the file viewer.
 3. Open the downloaded `.html` file in your web browser and select **Start Exam**. The timer begins when you click that button.
 4. Submit the exam to see your score, which questions you got right or missed, and the correct answer choices.
